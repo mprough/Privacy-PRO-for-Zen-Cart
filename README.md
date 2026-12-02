@@ -2,11 +2,11 @@
 
 Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy settings button. Essential services are always on. Preferences, analytics, and targeted advertising start off and are handled separately.
 
-**[Download the v1.0.0 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.0.zip?raw=true)**
+**[Download the v1.0.1 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.1.zip?raw=true)**
 
 ## Install and configure
 
-1. Extract the ZIP and upload its `zc_plugins` folder into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.0/manifest.php`.
+1. Extract the ZIP and upload its `zc_plugins` folder into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.1/manifest.php`.
 2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1 through 2.2.2 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
 3. Go to **Tools > Privacy PRO**. Set the storefront copy, policy links, location of the settings button, choice lifetime, and tracking categories. Blank policy links use Zen Cart's Privacy Notice and Conditions of Use pages. All storefront copy uses one store-wide set of labels.
 4. Move your optional tracking tags into Privacy PRO or wrap them as described below. Remove their original loaders, including duplicate header tags, tag-manager triggers, and advertising pixels. Then enable Privacy PRO and save.
@@ -14,11 +14,14 @@ Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy 
 
 Installation starts with the storefront feature off. Plugin Manager uninstall removes the admin menu entry and settings. Installed files can then be removed from `zc_plugins`.
 
+For an existing installation, upload the new version folder alongside the installed version, then select **Upgrade** in **Modules > Plugin Manager**. Saved settings are retained. Increment the consent revision if adding Merchant Center expands the scope of a previously saved choice.
+
 ## Tracking setup
 
 | Integration | Setup |
 | --- | --- |
 | Google Analytics 4 | Enter the `G-...` measurement ID under Analytics. Privacy PRO loads the Google tag and initializes page measurement only after analytics permission. Google Signals and ad personalization are disabled in that configuration. |
+| Google Merchant Center | Under **Targeted advertising**, enter your existing `GT-...` ID in **Merchant Center Google tag ID**. The plugin loads and configures the base tag only when that category is granted and Global Privacy Control is off. Remove the original standalone tag when switching over. Existing purchase-event integrations need to check advertising consent before sending events. |
 | External or self-hosted script | Enter an HTTPS URL or root-relative path under the matching category. List dependencies first within that category. Use dedicated scripts whose behavior fits the category. |
 | Template-specific tracking | Use an inert script element with `data-privacy-pro="preferences"`, `"analytics"`, or `"advertising"`. For external tags, use `data-src`. For an inline tag, put its JavaScript inside the inert element. |
 | Tracker cookies | Enter exact cookie names, one per line. Optionally specify the original path and domain as `name\|/path\|example.com`. Without a path, Privacy PRO tries the cart path and site root. Without a domain, the rule targets a host-only cookie. |
