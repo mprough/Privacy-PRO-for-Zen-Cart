@@ -1,0 +1,18 @@
+v1.0.4
+- Add a built-in thumbprint icon, compact edge tab, and optional scroll auto-hide for the privacy launcher.
+- Optionally hide the launcher and pop-up during checkout while keeping consent enforcement active.
+- Restore a missing Tools > Privacy PRO menu registration during authenticated admin startup.
+- Add production installation and troubleshooting documentation.
+
+v1.0.3
+- Add configurable button text, hover, and border styling.
+- Add hover and keyboard focus styling to the pop-up actions.
+
+v1.0.2
+- Apply the configured accent color to the floating Privacy settings button.
+
+v1.0.1
+- Add a consent-controlled Merchant Center Google tag ID under Targeted advertising.
+
+v1.0.0
+- Add the storefront privacy choices panel, consent categories, and tracking controls.

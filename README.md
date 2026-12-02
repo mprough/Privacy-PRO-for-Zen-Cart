@@ -2,11 +2,15 @@
 
 Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy settings button. Essential services are always on. Preferences, analytics, and targeted advertising start off and are handled separately.
 
-**[Download the v1.0.3 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.3.zip?raw=true)**
+**[Download the v1.0.4 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.4.zip?raw=true)**
+
+## Compatibility
+
+Targets Zen Cart 2.0.1, 2.1.0, and 2.2.0 through 2.2.2, using the PHP versions supported by each Zen Cart release. The storefront requires JavaScript and a modern browser with native dialog support.
 
 ## Install and configure
 
-1. Extract the ZIP and upload its `zc_plugins` folder into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.3/manifest.php`.
+1. Extract the ZIP and upload the `zc_plugins` folder inside `files` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.4/manifest.php`.
 2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1 through 2.2.2 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
 3. Go to **Tools > Privacy PRO**. Set the storefront copy, policy links, location of the settings button, accent color, choice lifetime, and tracking categories. Blank policy links use Zen Cart's Privacy Notice and Conditions of Use pages. All storefront copy uses one store-wide set of labels.
 4. Move your optional tracking tags into Privacy PRO or wrap them as described below. Remove their original loaders, including duplicate header tags, tag-manager triggers, and advertising pixels. Then enable Privacy PRO and save.
@@ -14,9 +18,13 @@ Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy 
 
 Installation starts with the storefront feature off. Plugin Manager uninstall removes the admin menu entry and settings. Installed files can then be removed from `zc_plugins`.
 
-For an existing installation, upload the new version folder alongside the installed version, then select **Upgrade** in **Modules > Plugin Manager**. Saved settings are retained. Increment the consent revision if adding Merchant Center expands the scope of a previously saved choice.
+For an existing installation, upload the new version folder from `files/zc_plugins/PrivacyPRO` alongside the installed version, then select **Upgrade** in **Modules > Plugin Manager**. Saved settings are retained. Increment the consent revision if adding Merchant Center expands the scope of a previously saved choice.
 
 The **Privacy button styling** section controls text, hover background and text, normal and hover borders, border width, and corner radius. Use the **Accent color** for the button's resting background and **Settings button** to change its label. Set the border width to zero to hide the floating button border. Hover background, text, and border colors also apply to the pop-up buttons on hover and keyboard focus.
+
+Choose **Compact edge tab** for a lower-profile launcher and **Thumbprint icon** to display a built-in icon. The **Settings button** text is still used by screen readers. **Hide the button while scrolling down** keeps the launcher out of the way during downward scrolling. It comes back when scrolling stops, when shoppers scroll up, or when it receives keyboard focus.
+
+Enable **Hide the privacy button and pop-up on checkout pages** to suppress the privacy interface on standard checkout pages, One Page Checkout, and order confirmation. Existing consent still applies and optional trackers stay off without consent. Shoppers can reopen their choices from other storefront pages. All new launcher options preserve the existing behavior by default.
 
 ## Tracking setup
 
@@ -46,3 +54,19 @@ An administrator with access to **Tools > Privacy PRO** can authorize JavaScript
 - Global Privacy Control keeps targeted advertising off, including when the shopper selects Accept all.
 - When a shopper withdraws a category that has loaded scripts on the page, Privacy PRO saves the decision, expires configured cookies, and opens a fresh copy of the page to stop scripts that were already running. Previously transmitted data is outside the browser's control.
 - Managed tags must be enrolled explicitly. Tracking embedded by other extensions, pixels rendered as images or iframes, server-side tracking, and third-party or HttpOnly cookies require changes in those integrations. GA4 setup covers the base tag. Ecommerce events need their own consent-aware integration.
+
+## Database and uninstall
+
+The plugin stores one settings row in Zen Cart's configuration table and one page registration under Tools. It creates no custom tables. Uninstall through Plugin Manager removes its settings and admin page. The browser's saved choices stay in local storage until they expire or the browser clears them.
+
+## Troubleshooting
+
+- **Tools > Privacy PRO is missing.** Verify that Plugin Manager shows the package as installed and enabled. Open another authorized admin page to trigger menu repair. If you use a restricted admin profile, check its Tools page permissions.
+- **A tracker fires before consent.** Check the active template, extensions, tag manager, and CDN for an independent loader. Move the tracker under the appropriate consent category and remove the duplicate loader.
+- **Merchant Center shows fewer purchases.** Confirm that the base tag loads after advertising consent and that your checkout integration sends a purchase event for consenting shoppers.
+
+## Support and license
+
+Maintained by Melanie Prough, [PRO-Webs, Inc.](https://pro-webs.net/). Report bugs or security concerns through the [PRO-Webs helpdesk](https://prowebsinc.zohodesk.com/portal/en/newticket). Include the Zen Cart and PHP versions and the steps to reproduce the problem. Installation, configuration, and customization are separate services.
+
+Distributed under the [GNU General Public License v2.0](LICENSE) without warranty. The [source repository](https://github.com/mprough/Privacy-PRO-for-Zen-Cart) contains the plugin code.
