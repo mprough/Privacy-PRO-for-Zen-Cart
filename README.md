@@ -2,13 +2,13 @@
 
 Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy settings button. Essential services are always on. Preferences, analytics, and targeted advertising start off and are handled separately.
 
-**[Download the v1.0.1 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.1.zip?raw=true)**
+**[Download the v1.0.2 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.2.zip?raw=true)**
 
 ## Install and configure
 
-1. Extract the ZIP and upload its `zc_plugins` folder into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.1/manifest.php`.
+1. Extract the ZIP and upload its `zc_plugins` folder into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.2/manifest.php`.
 2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1 through 2.2.2 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
-3. Go to **Tools > Privacy PRO**. Set the storefront copy, policy links, location of the settings button, choice lifetime, and tracking categories. Blank policy links use Zen Cart's Privacy Notice and Conditions of Use pages. All storefront copy uses one store-wide set of labels.
+3. Go to **Tools > Privacy PRO**. Set the storefront copy, policy links, location of the settings button, accent color, choice lifetime, and tracking categories. Blank policy links use Zen Cart's Privacy Notice and Conditions of Use pages. All storefront copy uses one store-wide set of labels.
 4. Move your optional tracking tags into Privacy PRO or wrap them as described below. Remove their original loaders, including duplicate header tags, tag-manager triggers, and advertising pixels. Then enable Privacy PRO and save.
 5. Test in a clean browser window. Before making a choice and after rejecting optional services, the Network panel should show zero requests to the managed trackers. Test acceptance, custom choices, reopening the panel, withdrawal, cart, and checkout. Repeat on mobile and with Global Privacy Control if available.
 
