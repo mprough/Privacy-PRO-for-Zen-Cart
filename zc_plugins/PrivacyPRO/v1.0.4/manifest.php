@@ -8,7 +8,7 @@ return [
     'pluginName' => 'Privacy PRO for Zen Cart',
     'pluginDescription' => 'Storefront privacy choices and consent-controlled tracking.',
     'pluginAuthor' => 'PRO-Webs, Inc.',
-    'pluginId' => 0,
+    'pluginId' => 3037,
     'zcVersions' => ['v2.0.1', 'v2.1.0', 'v2.2.0', 'v2.2.1', 'v2.2.2'],
     'changelog' => 'changelog.txt',
     'github_repo' => 'https://github.com/mprough/Privacy-PRO-for-Zen-Cart',
