@@ -1,0 +1,38 @@
+<?php
+namespace Zencart\PluginSupport {
+    class ScriptedInstaller {
+        public array $settings = [];
+        protected function executeInstall() { return true; }
+        protected function executeUninstall() { return true; }
+        protected function addConfigurationKey($name, $data) { $this->settings[$name] ??= $data['configuration_value']; }
+        protected function deleteConfigurationKeys($keys) { foreach ($keys as $key) unset($this->settings[$key]); }
+    }
+}
+namespace {
+    define('IS_ADMIN_FLAG', true);
+    $_SESSION['admin_id'] = 1;
+    $root = dirname(__DIR__) . '/zc_plugins/PrivacyPRO/v1.0.5';
+    $manifest = require $root . '/manifest.php';
+    $pages = [];
+    function check($ok) { if (!$ok) throw new RuntimeException('Failed at ' . debug_backtrace()[0]['line']); }
+    function zen_page_key_exists($key) { return isset($GLOBALS['pages'][$key]); }
+    function zen_register_admin_page($key, ...$args) { $GLOBALS['pages'][$key] = $args; }
+    function zen_deregister_admin_pages($keys) { foreach ($keys as $key) unset($GLOBALS['pages'][$key]); }
+    check($manifest['pluginVersion'] === basename($root) && $manifest['pluginId'] === 3037);
+    require $root . '/Installer/ScriptedInstaller.php';
+    $installer = new class extends ScriptedInstaller {
+        public function run($method) { return $this->$method('v1.0.4'); }
+    };
+    $key = 'PROWEBS_PRIVACY_PRO_SETTINGS';
+    check($installer->run('executeInstall') && $installer->settings[$key] === '{}');
+    $installer->settings[$key] = '{"enabled":true,"revision":"7"}';
+    define($key, $installer->settings[$key]);
+    $pages['toolsPrivacyPRO'][] = 'preserved';
+    check($installer->run('executeUpgrade') && end($pages['toolsPrivacyPRO']) === 'preserved');
+    check($installer->settings[$key] === constant($key));
+    $pages = [];
+    require $root . '/admin/includes/extra_datafiles/privacy_pro_filenames.php';
+    require $root . '/admin/includes/functions/extra_functions/privacy_pro_menu.php';
+    check(count($pages) === 1 && constant($pages['toolsPrivacyPRO'][1]) === 'privacy_pro');
+    check($installer->run('executeUninstall') && !$pages && !$installer->settings);
+}

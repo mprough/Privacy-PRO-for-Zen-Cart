@@ -1,0 +1,24 @@
+name: Privacy PRO checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: find zc_plugins/PrivacyPRO/v1.0.5 tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php tests/admin.php
+      - run: |
+          for page in index checkout checkout_shipping checkout_one checkout_confirmation checkout_success privacy conditions; do
+            php tests/storefront.php "$page"
+          done
+      - run: node --check zc_plugins/PrivacyPRO/v1.0.5/catalog/assets/privacy-pro.js

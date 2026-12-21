@@ -2,23 +2,23 @@
 
 Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy settings button. Essential services are always on. Preferences, analytics, and targeted advertising start off and are handled separately.
 
-**[Download the v1.0.4 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.4.zip?raw=true)**
+**[Download the v1.0.5 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.5.zip?raw=true)**
 
 ## Compatibility
 
-Targets Zen Cart 2.0.1, 2.1.0, and 2.2.0 through 2.2.2, using the PHP versions supported by each Zen Cart release. The storefront requires JavaScript and a modern browser with native dialog support.
+Targets Zen Cart 2.0.1 through 2.2.3, including 2.0.2 and 2.1.1, using the PHP versions supported by each Zen Cart release. Automated PHP checks cover 8.0 through 8.6. The storefront requires JavaScript and a modern browser with native dialog support.
 
 ## Install and configure
 
-1. Extract the ZIP and upload the `zc_plugins` folder inside `files` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.4/manifest.php`.
-2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1 through 2.2.2 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
+1. Extract the ZIP and upload the contents of `catalog/` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.5/manifest.php`.
+2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1 through 2.2.3 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
 3. Go to **Tools > Privacy PRO**. Set the storefront copy, policy links, location of the settings button, accent color, choice lifetime, and tracking categories. Blank policy links use Zen Cart's Privacy Notice and Conditions of Use pages. All storefront copy uses one store-wide set of labels.
 4. Move your optional tracking tags into Privacy PRO or wrap them as described below. Remove their original loaders, including duplicate header tags, tag-manager triggers, and advertising pixels. Then enable Privacy PRO and save.
 5. Test in a clean browser window. Before making a choice and after rejecting optional services, the Network panel should show zero requests to the managed trackers. Test acceptance, custom choices, reopening the panel, withdrawal, cart, and checkout. Repeat on mobile and with Global Privacy Control if available.
 
 Installation starts with the storefront feature off. Plugin Manager uninstall removes the admin menu entry and settings. Installed files can then be removed from `zc_plugins`.
 
-For an existing installation, upload the new version folder from `files/zc_plugins/PrivacyPRO` alongside the installed version, then select **Upgrade** in **Modules > Plugin Manager**. Saved settings are retained. Increment the consent revision if adding Merchant Center expands the scope of a previously saved choice.
+For an existing installation, upload the new version folder from `catalog/zc_plugins/PrivacyPRO` alongside the installed version, then select **Upgrade** in **Modules > Plugin Manager**. Do not uninstall first. Saved settings and the existing shopper consent storage key are retained. Increment the consent revision if adding Merchant Center expands the scope of a previously saved choice.
 
 The **Privacy button styling** section controls text, hover background and text, normal and hover borders, border width, and corner radius. Use the **Accent color** for the button's resting background and **Settings button** to change its label. Set the border width to zero to hide the floating button border. Hover background, text, and border colors also apply to the pop-up buttons on hover and keyboard focus.
 
