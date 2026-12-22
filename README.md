@@ -2,15 +2,19 @@
 
 Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy settings button. Essential services are always on. Preferences, analytics, and targeted advertising start off and are handled separately.
 
-**[Download the v1.0.5 install ZIP](./Privacy-PRO-for-Zen-Cart-v1.0.5.zip?raw=true)**
+**Version 1.0.6** | [Zen Cart support forum](https://www.zen-cart.com/threads/207534)
 
 ## Compatibility
 
 Targets Zen Cart 2.0.1 through 2.2.3, including 2.0.2 and 2.1.1, using the PHP versions supported by each Zen Cart release. Automated PHP checks cover 8.0 through 8.6. The storefront requires JavaScript and a modern browser with native dialog support.
 
+## Upgrade from 1.0.4 or 1.0.5
+
+Back up the store and database. Upload the new version folder alongside the existing version and choose Upgrade in Plugin Manager. Review saved text, policy links and script addresses. If an older version stored HTML entities, re-enter those values as plain text and save. Existing settings are preserved without automatic decoding.
+
 ## Install and configure
 
-1. Extract the ZIP and upload the contents of `catalog/` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.5/manifest.php`.
+1. Extract the ZIP and upload the contents of `catalog/` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.6/manifest.php`.
 2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1 through 2.2.3 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
 3. Go to **Tools > Privacy PRO**. Set the storefront copy, policy links, location of the settings button, accent color, choice lifetime, and tracking categories. Blank policy links use Zen Cart's Privacy Notice and Conditions of Use pages. All storefront copy uses one store-wide set of labels.
 4. Move your optional tracking tags into Privacy PRO or wrap them as described below. Remove their original loaders, including duplicate header tags, tag-manager triggers, and advertising pixels. Then enable Privacy PRO and save.
@@ -67,6 +71,6 @@ The plugin stores one settings row in Zen Cart's configuration table and one pag
 
 ## Support and license
 
-Maintained by Melanie Prough, [PRO-Webs, Inc.](https://pro-webs.net/). Report bugs or security concerns through the [PRO-Webs helpdesk](https://prowebsinc.zohodesk.com/portal/en/newticket). Include the Zen Cart and PHP versions and the steps to reproduce the problem. Installation, configuration, and customization are separate services.
+Maintained by Melanie Prough, [PRO-Webs, Inc.](https://pro-webs.net/). For free support and bug reports, use the [Privacy PRO support thread](https://www.zen-cart.com/threads/207534). Report security concerns privately through the [PRO-Webs helpdesk](https://prowebsinc.zohodesk.com/portal/en/newticket). Include the Zen Cart and PHP versions and the steps to reproduce the problem. Installation, configuration, and customization are separate services.
 
 Distributed under the [GNU General Public License v2.0](LICENSE) without warranty. The [source repository](https://github.com/mprough/Privacy-PRO-for-Zen-Cart) contains the plugin code.

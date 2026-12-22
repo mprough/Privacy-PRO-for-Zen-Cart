@@ -15,10 +15,10 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
-      - run: find zc_plugins/PrivacyPRO/v1.0.5 tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: find zc_plugins/PrivacyPRO/v1.0.6 tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php tests/admin.php
       - run: |
           for page in index checkout checkout_shipping checkout_one checkout_confirmation checkout_success privacy conditions; do
             php tests/storefront.php "$page"
           done
-      - run: node --check zc_plugins/PrivacyPRO/v1.0.5/catalog/assets/privacy-pro.js
+      - run: node --check zc_plugins/PrivacyPRO/v1.0.6/catalog/assets/privacy-pro.js
