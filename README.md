@@ -2,19 +2,23 @@
 
 Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy settings button. Essential services are always on. Preferences, analytics, and targeted advertising start off and are handled separately.
 
-**Version 1.0.6** | [Zen Cart support forum](https://www.zen-cart.com/threads/207534)
+**Version 1.0.7** | [Zen Cart Plugins Library](https://www.zen-cart.com/plugins/privacy-pro-for-zen-cart) | [Zen Cart support forum](https://www.zen-cart.com/threads/207534)
 
 ## Compatibility
 
 Targets Zen Cart 2.0.1 through 2.2.3, including 2.0.2 and 2.1.1, using the PHP versions supported by each Zen Cart release. Automated PHP checks cover 8.0 through 8.6. The storefront requires JavaScript and a modern browser with native dialog support.
 
-## Upgrade from 1.0.4 or 1.0.5
+## Upgrade from 1.0.4 through 1.0.6
 
-Back up the store and database. Upload the new version folder alongside the existing version and choose Upgrade in Plugin Manager. Review saved text, policy links and script addresses. If an older version stored HTML entities, re-enter those values as plain text and save. Existing settings are preserved without automatic decoding.
+Back up the store and database. Upload the new version folder alongside the existing version and choose Upgrade in Plugin Manager. Review saved text, policy links and script addresses. If 1.0.4 or 1.0.5 stored HTML entities, re-enter those values as plain text and save. Existing settings are preserved without automatic decoding.
+
+## Admin translations
+
+Copy `admin/includes/languages/english/lang.privacy_pro.php` and the matching file under `english/extra_definitions/` to the corresponding language directory inside the plugin. Translate the values and keep the keys and placeholders. Missing admin labels fall back to English. Set shopper-facing text separately under Tools > Privacy PRO.
 
 ## Install and configure
 
-1. Extract the ZIP and upload the contents of `catalog/` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.6/manifest.php`.
+1. Extract the ZIP and upload the contents of `catalog/` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.7/manifest.php`.
 2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1 through 2.2.3 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
 3. Go to **Tools > Privacy PRO**. Set the storefront copy, policy links, location of the settings button, accent color, choice lifetime, and tracking categories. Blank policy links use Zen Cart's Privacy Notice and Conditions of Use pages. All storefront copy uses one store-wide set of labels.
 4. Move your optional tracking tags into Privacy PRO or wrap them as described below. Remove their original loaders, including duplicate header tags, tag-manager triggers, and advertising pixels. Then enable Privacy PRO and save.
@@ -56,7 +60,7 @@ An administrator with access to **Tools > Privacy PRO** can authorize JavaScript
 - Choices are stored in the shopper's browser, scoped to the cart path on its origin. The plugin stores no account identifier and provides no server-side consent history. Expiration is evaluated when a page loads or a stored choice is synchronized.
 - Increment the consent revision when material changes warrant a fresh choice. You can allow shoppers to open settings themselves or open the panel automatically when there is no current choice.
 - Global Privacy Control keeps targeted advertising off, including when the shopper selects Accept all.
-- When a shopper withdraws a category that has loaded scripts on the page, Privacy PRO saves the decision, expires configured cookies, and opens a fresh copy of the page to stop scripts that were already running. Previously transmitted data is outside the browser's control.
+- When a shopper withdraws a category that has loaded scripts on the page, Privacy PRO saves the decision, expires configured cookies, and opens a fresh copy of the page to stop scripts that were already running. This also works after a cart update or shipping estimate. The new page retains the query string and removes the fragment. Previously transmitted data is outside the browser's control.
 - Managed tags must be enrolled explicitly. Tracking embedded by other extensions, pixels rendered as images or iframes, server-side tracking, and third-party or HttpOnly cookies require changes in those integrations. GA4 setup covers the base tag. Ecommerce events need their own consent-aware integration.
 
 ## Database and uninstall

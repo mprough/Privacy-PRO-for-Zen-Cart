@@ -15,10 +15,18 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
-      - run: find zc_plugins/PrivacyPRO/v1.0.6 tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: find zc_plugins/PrivacyPRO/v1.0.7 tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php tests/admin.php
       - run: |
           for page in index checkout checkout_shipping checkout_one checkout_confirmation checkout_success privacy conditions; do
             php tests/storefront.php "$page"
           done
-      - run: node --check zc_plugins/PrivacyPRO/v1.0.6/catalog/assets/privacy-pro.js
+      - run: node --check zc_plugins/PrivacyPRO/v1.0.7/catalog/assets/privacy-pro.js
+      - run: php tests/length.php
+      - if: matrix.php == '8.4'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pp"
+          source "$RUNNER_TEMP/pp/bin/activate"
+          pip install playwright
+          playwright install --with-deps chromium
+          python tests/withdrawal.py
