@@ -12,7 +12,7 @@ namespace Zencart\PluginSupport {
 namespace {
     define('IS_ADMIN_FLAG', true);
     $_SESSION['admin_id'] = 1;
-    $root = dirname(__DIR__) . '/zc_plugins/PrivacyPRO/v1.0.7';
+    $root = dirname(__DIR__) . '/zc_plugins/PrivacyPRO/v1.0.8';
     $manifest = require $root . '/manifest.php';
     $pages = [];
     function check($ok) { if (!$ok) throw new RuntimeException('Failed at ' . debug_backtrace()[0]['line']); }

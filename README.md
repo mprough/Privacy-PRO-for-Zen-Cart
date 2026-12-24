@@ -2,24 +2,33 @@
 
 Privacy PRO gives shoppers an expandable privacy panel and a persistent Privacy settings button. Essential services are always on. Preferences, analytics, and targeted advertising start off and are handled separately.
 
-**Version 1.0.7** | [Zen Cart Plugins Library](https://www.zen-cart.com/plugins/privacy-pro-for-zen-cart) | [Zen Cart support forum](https://www.zen-cart.com/threads/207534)
+**Version 1.0.8** | [Zen Cart Plugins Library](https://www.zen-cart.com/plugins/privacy-pro-for-zen-cart) | [Zen Cart support forum](https://www.zen-cart.com/threads/207534)
 
 ## Compatibility
 
-Targets Zen Cart 2.0.1 through 2.2.3, including 2.0.2 and 2.1.1, using the PHP versions supported by each Zen Cart release. Automated PHP checks cover 8.0 through 8.6. The storefront requires JavaScript and a modern browser with native dialog support.
+Targets Zen Cart 2.0.1, 2.0.2, 2.1.0, 2.1.1, 2.2.1, 2.2.2 and 2.2.3, including 2.0.2 and 2.1.1, using the PHP versions supported by each Zen Cart release. Automated PHP checks cover 8.0 through 8.6. The storefront requires JavaScript and a modern browser with native dialog support.
 
-## Upgrade from 1.0.4 through 1.0.6
+## Upgrade from 1.0.4 through 1.0.7
 
-Back up the store and database. Upload the new version folder alongside the existing version and choose Upgrade in Plugin Manager. Review saved text, policy links and script addresses. If 1.0.4 or 1.0.5 stored HTML entities, re-enter those values as plain text and save. Existing settings are preserved without automatic decoding.
+Back up the store and database. If you translated the admin in v1.0.7, copy your translations once as described below before removing the old version. Upload the new version folder alongside the existing version and choose Upgrade in Plugin Manager. Review saved text, policy links and script addresses. If 1.0.4 or 1.0.5 stored HTML entities, re-enter those values as plain text and save. Existing settings are preserved without automatic decoding.
 
 ## Admin translations
 
-Copy `admin/includes/languages/english/lang.privacy_pro.php` and the matching file under `english/extra_definitions/` to the corresponding language directory inside the plugin. Translate the values and keep the keys and placeholders. Missing admin labels fall back to English. Set shopper-facing text separately under Tools > Privacy PRO.
+Keep custom translations in `zc_plugins/PrivacyPRO/languages/<language>/`. Use your Zen Cart admin language directory name, such as `french`. This folder sits alongside the version folders. Upload new versions alongside it and keep it when removing an old version.
+
+**Upgrading from v1.0.7** Copy the two translated files once from `zc_plugins/PrivacyPRO/v1.0.7/admin/includes/languages/<language>/` to the folder above, preserving the subfolder. Check both the Tools menu and the settings page before deleting your old version. Future upgrades use the same files.
+
+**New translations** Copy the contents of `zc_plugins/PrivacyPRO/v1.0.8/admin/translation-templates/` into your language folder. For French, the resulting paths are
+
+- `zc_plugins/PrivacyPRO/languages/french/lang.privacy_pro.php` for settings
+- `zc_plugins/PrivacyPRO/languages/french/extra_definitions/lang.privacy_pro.php` for the Tools menu
+
+Translate only the values and keep keys and placeholders intact. Missing labels fall back to English, so you can add new labels later. Use trusted PHP files only. Back up the languages folder before replacing or deleting the entire plugin. Shopper-facing text remains separate under Tools > Privacy PRO.
 
 ## Install and configure
 
-1. Extract the ZIP and upload the contents of `catalog/` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.7/manifest.php`.
-2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1 through 2.2.3 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
+1. Extract the ZIP and upload the contents of `catalog/` into the Zen Cart root. The manifest should be at `zc_plugins/PrivacyPRO/v1.0.8/manifest.php`.
+2. Go to **Modules > Plugin Manager** and install **Privacy PRO for Zen Cart**. The package targets Zen Cart 2.0.1, 2.0.2, 2.1.0, 2.1.1, 2.2.1, 2.2.2 and 2.2.3 and uses the storefront's `NOTIFY_HTML_HEAD_END` hook. Responsive Classic and the maintained Bootstrap template provide this hook.
 3. Go to **Tools > Privacy PRO**. Set the storefront copy, policy links, location of the settings button, accent color, choice lifetime, and tracking categories. Blank policy links use Zen Cart's Privacy Notice and Conditions of Use pages. All storefront copy uses one store-wide set of labels.
 4. Move your optional tracking tags into Privacy PRO or wrap them as described below. Remove their original loaders, including duplicate header tags, tag-manager triggers, and advertising pixels. Then enable Privacy PRO and save.
 5. Test in a clean browser window. Before making a choice and after rejecting optional services, the Network panel should show zero requests to the managed trackers. Test acceptance, custom choices, reopening the panel, withdrawal, cart, and checkout. Repeat on mobile and with Global Privacy Control if available.

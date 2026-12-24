@@ -1,6 +1,6 @@
 <?php
 define('IS_ADMIN_FLAG', true);
-require dirname(__DIR__) . '/zc_plugins/PrivacyPRO/v1.0.7/settings.php';
+require dirname(__DIR__) . '/zc_plugins/PrivacyPRO/v1.0.8/settings.php';
 foreach ([
     [str_repeat('界', 48), true],
     [str_repeat('é', 49), false],

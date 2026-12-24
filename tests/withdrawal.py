@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-assets = root / 'zc_plugins/PrivacyPRO/v1.0.7/catalog/assets'
+assets = root / 'zc_plugins/PrivacyPRO/v1.0.8/catalog/assets'
 config = json.loads(subprocess.check_output(
     [os.environ.get('PHP_BIN', 'php'), str(root / 'tests/storefront.php'), 'browser_fixture']
 ))
